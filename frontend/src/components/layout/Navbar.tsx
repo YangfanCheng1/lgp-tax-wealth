@@ -3,16 +3,51 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
+import { useLanguage } from '@/lib/LanguageContext'
+import type { Lang } from '@/lib/translations'
 
-const navLinks = [
-  { href: '/', label: 'About' },
-  { href: '/services', label: 'Services' },
-  { href: '/contact', label: 'Contact' },
-]
+function LanguageToggle({ className = '' }: { className?: string }) {
+  const { lang, setLang } = useLanguage()
+
+  const options: { value: Lang; label: string }[] = [
+    { value: 'en', label: 'EN' },
+    { value: 'zh', label: '中文' },
+  ]
+
+  return (
+    <div
+      className={`flex items-center rounded-full border border-navy-light bg-navy-dark p-0.5 ${className}`}
+      role="group"
+      aria-label="Language"
+    >
+      {options.map(({ value, label }) => (
+        <button
+          key={value}
+          onClick={() => setLang(value)}
+          aria-pressed={lang === value}
+          className={`px-3 py-1 rounded-full font-body text-xs font-semibold tracking-wide transition-colors duration-150 ${
+            lang === value
+              ? 'bg-gold text-navy'
+              : 'text-gray-300 hover:text-white'
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export default function Navbar() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
+  const { t } = useLanguage()
+
+  const navLinks = [
+    { href: '/', label: t.nav.about },
+    { href: '/services', label: t.nav.services },
+    { href: '/contact', label: t.nav.contact },
+  ]
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-navy shadow-lg">
@@ -28,7 +63,7 @@ export default function Navbar() {
               LGP
             </span>
             <span className="font-body text-xs text-gray-300 tracking-widest uppercase">
-              Tax &amp; Wealth Management
+              {t.nav.brandTagline}
             </span>
           </Link>
 
@@ -54,33 +89,37 @@ export default function Navbar() {
               )
             })}
             <Link href="/contact" className="btn-gold text-sm px-6 py-2.5 ml-2">
-              Get In Touch
+              {t.nav.cta}
             </Link>
+            <LanguageToggle />
           </div>
 
-          {/* Mobile hamburger */}
-          <button
-            className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded focus:outline-none focus:ring-2 focus:ring-gold"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-          >
-            <span
-              className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
-                menuOpen ? 'rotate-45 translate-y-2' : ''
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
-                menuOpen ? 'opacity-0' : ''
-              }`}
-            />
-            <span
-              className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
-                menuOpen ? '-rotate-45 -translate-y-2' : ''
-              }`}
-            />
-          </button>
+          {/* Mobile: language toggle + hamburger */}
+          <div className="flex md:hidden items-center gap-3">
+            <LanguageToggle />
+            <button
+              className="flex flex-col justify-center items-center w-10 h-10 gap-1.5 rounded focus:outline-none focus:ring-2 focus:ring-gold"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+            >
+              <span
+                className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
+                  menuOpen ? 'rotate-45 translate-y-2' : ''
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
+                  menuOpen ? 'opacity-0' : ''
+                }`}
+              />
+              <span
+                className={`block h-0.5 w-6 bg-white rounded transition-all duration-200 ${
+                  menuOpen ? '-rotate-45 -translate-y-2' : ''
+                }`}
+              />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -113,7 +152,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="btn-gold text-sm mt-2 py-3"
           >
-            Get In Touch
+            {t.nav.cta}
           </Link>
         </div>
       </div>

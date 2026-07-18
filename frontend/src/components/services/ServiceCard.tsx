@@ -1,3 +1,7 @@
+'use client'
+
+import { useLanguage } from '@/lib/LanguageContext'
+
 interface ServiceCardProps {
   title: string
   description: string
@@ -5,6 +9,8 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ title, description, icon }: ServiceCardProps) {
+  const { t } = useLanguage()
+
   return (
     <div className="card p-7 flex flex-col h-full">
       {/* Icon container */}
@@ -24,7 +30,7 @@ export default function ServiceCard({ title, description, icon }: ServiceCardPro
           href="/contact"
           className="inline-flex items-center gap-1.5 text-sm font-body font-semibold text-gold hover:text-gold-dark transition-colors duration-150 group"
         >
-          Learn More
+          {t.servicesPage.learnMore}
           <svg
             className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-150"
             fill="none"

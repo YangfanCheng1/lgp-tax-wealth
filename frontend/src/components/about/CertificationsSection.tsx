@@ -1,58 +1,49 @@
+'use client'
+
 import SectionWrapper from '@/components/ui/SectionWrapper'
 import GoldDivider from '@/components/ui/GoldDivider'
+import { useLanguage } from '@/lib/LanguageContext'
 
-const certifications = [
+// Language-independent data: abbreviation shown in the badge + verification link.
+// Order must match t.certifications.items.
+const certMeta = [
   {
     abbr: 'CFP®',
-    name: 'Certified Financial Planner',
-    issuer: 'CFP Board',
-    description:
-      'Comprehensive financial planning credential covering investments, taxes, retirement, and estate planning strategies for individuals and families.',
     verifyUrl: 'https://certificates.cfp.net/1725029b-9421-4239-b7dc-314fd79c1876#acc.lYMcewOt',
   },
   {
     abbr: 'FPC',
-    name: 'Financial Planning Certificate',
-    issuer: 'CFP Board',
-    description:
-      'Certificate program covering the core competencies of financial planning, including investment, tax, retirement, and estate planning strategies.',
     verifyUrl: 'https://www.credly.com/badges/8fb1c669-67c5-485f-b649-242a7a985dc8',
   },
   {
     abbr: 'CMA®',
-    name: 'Certified Management Accountant',
-    issuer: 'Institute of Management Accountants (IMA)',
-    description:
-      'Advanced credential in financial management and strategy, covering corporate accounting, financial analysis, and decision-making.',
     verifyUrl: 'https://www.credly.com/badges/aa268e88-aa5e-44ee-8bea-bf1dec128311',
   },
   {
     abbr: 'EA',
-    name: 'Enrolled Agent',
-    issuer: 'Internal Revenue Service (IRS)',
-    description:
-      'The highest credential awarded by the IRS, granting unlimited practice rights to represent taxpayers before the IRS nationwide.',
     verifyUrl: null,
   },
 ]
 
 export default function CertificationsSection() {
+  const { t } = useLanguage()
+
   return (
     <SectionWrapper className="bg-light-gray" id="certifications">
       <div className="text-center mb-12">
         <p className="font-body text-gold text-xs tracking-[0.25em] uppercase font-semibold mb-3">
-          Credentials &amp; Qualifications
+          {t.certifications.eyebrow}
         </p>
-        <h2 className="section-heading">Professional Certifications</h2>
+        <h2 className="section-heading">{t.certifications.heading}</h2>
         <GoldDivider />
         <p className="section-subheading mx-auto">
-          Our credentials represent years of rigorous study, examination, and a continued
-          commitment to the highest professional and ethical standards.
+          {t.certifications.subheading}
         </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {certifications.map(({ abbr, name, issuer, description, verifyUrl }) => {
+        {certMeta.map(({ abbr, verifyUrl }, i) => {
+          const { name, issuer, description } = t.certifications.items[i]
           const inner = (
             <div className="card p-6 flex flex-col h-full">
               <div className="w-16 h-16 rounded-full bg-navy flex items-center justify-center mb-5 shadow-md flex-shrink-0">
@@ -65,7 +56,7 @@ export default function CertificationsSection() {
               <p className="font-body text-sm text-gray-600 leading-relaxed flex-1">{description}</p>
               {verifyUrl && (
                 <p className="font-body text-xs text-navy font-semibold mt-4">
-                  Verify credential →
+                  {t.certifications.verify}
                 </p>
               )}
             </div>
