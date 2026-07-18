@@ -1,6 +1,11 @@
+'use client'
+
 import Link from 'next/link'
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function HeroSection() {
+  const { t } = useLanguage()
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-hero-gradient">
       {/* Decorative radial glow */}
@@ -27,14 +32,14 @@ export default function HeroSection() {
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto pt-20 pb-16">
         {/* Eyebrow */}
         <p className="font-body text-gold text-xs tracking-[0.3em] uppercase font-semibold mb-6 animate-fade-in">
-          Trusted Financial Professionals
+          {t.hero.eyebrow}
         </p>
 
         {/* Heading */}
         <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4 animate-fade-in-up">
-          LGP Tax &amp; Wealth
+          {t.hero.titleTop}
           <br />
-          <span className="text-gold">Management</span>
+          <span className="text-gold">{t.hero.titleAccent}</span>
         </h1>
 
         {/* Gold divider */}
@@ -48,8 +53,7 @@ export default function HeroSection() {
           className="font-body text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl mx-auto animate-fade-in-up"
           style={{ animationDelay: '0.15s' }}
         >
-          Trusted financial guidance for individuals and businesses — tax planning, wealth
-          management, and strategic advisory under one roof.
+          {t.hero.tagline}
         </p>
 
         {/* CTA buttons */}
@@ -58,10 +62,10 @@ export default function HeroSection() {
           style={{ animationDelay: '0.25s' }}
         >
           <Link href="/services" className="btn-gold">
-            Our Services
+            {t.hero.ctaServices}
           </Link>
           <Link href="/contact" className="btn-outline-white">
-            Get In Touch
+            {t.hero.ctaContact}
           </Link>
         </div>
 
@@ -70,11 +74,7 @@ export default function HeroSection() {
           className="flex flex-wrap justify-center gap-8 mt-16 animate-fade-in"
           style={{ animationDelay: '0.4s' }}
         >
-          {[
-            { value: '8+', label: 'Years of Experience' },
-            { value: '4', label: 'Certifications Held' },
-            { value: 'Bilingual', label: 'English & Mandarin' },
-          ].map(({ value, label }) => (
+          {t.hero.stats.map(({ value, label }) => (
             <div key={label} className="text-center">
               <p className="font-display text-3xl font-bold text-gold">{value}</p>
               <p className="font-body text-xs text-gray-400 mt-1 tracking-wide uppercase">

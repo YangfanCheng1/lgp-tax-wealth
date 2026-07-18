@@ -1,20 +1,12 @@
+'use client'
+
 import Link from 'next/link'
+import { useLanguage } from '@/lib/LanguageContext'
 
-const quickLinks = [
-  { href: '/', label: 'About Us' },
-  { href: '/services', label: 'Our Services' },
-  { href: '/contact', label: 'Contact' },
-]
-
-const services = [
-  'Tax Planning & Preparation',
-  'Wealth Management',
-  'Retirement Planning',
-  'Estate Planning',
-  'Business Tax Services',
-]
+const quickLinkHrefs = ['/', '/services', '/contact']
 
 export default function Footer() {
+  const { t } = useLanguage()
   const year = new Date().getFullYear()
 
   return (
@@ -27,12 +19,11 @@ export default function Footer() {
             <div className="mb-4">
               <span className="font-display text-2xl font-bold text-gold">LGP</span>
               <p className="font-body text-xs text-gray-400 tracking-widest uppercase mt-0.5">
-                Tax &amp; Wealth Management
+                {t.footer.brandTagline}
               </p>
             </div>
             <p className="text-sm leading-relaxed text-gray-400 max-w-xs">
-              Professional financial guidance you can trust. Helping individuals and businesses
-              achieve lasting financial clarity and security.
+              {t.footer.description}
             </p>
             <div className="flex gap-2 mt-5 flex-wrap">
               {['CPA', 'CFP®', 'EA'].map((cert) => (
@@ -49,17 +40,17 @@ export default function Footer() {
           {/* Column 2: Quick links */}
           <div>
             <h3 className="font-display text-white font-semibold text-base mb-4 tracking-wide">
-              Quick Links
+              {t.footer.quickLinksHeading}
             </h3>
             <ul className="space-y-2.5">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
+              {t.footer.quickLinks.map((label, i) => (
+                <li key={quickLinkHrefs[i]}>
                   <Link
-                    href={link.href}
+                    href={quickLinkHrefs[i]}
                     className="text-sm text-gray-400 hover:text-gold transition-colors duration-150 flex items-center gap-2 group"
                   >
                     <span className="w-1 h-1 rounded-full bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-150" />
-                    {link.label}
+                    {label}
                   </Link>
                 </li>
               ))}
@@ -69,17 +60,17 @@ export default function Footer() {
           {/* Column 3: Services & Contact */}
           <div>
             <h3 className="font-display text-white font-semibold text-base mb-4 tracking-wide">
-              Services
+              {t.footer.servicesHeading}
             </h3>
             <ul className="space-y-2 mb-6">
-              {services.map((s) => (
+              {t.footer.services.map((s) => (
                 <li key={s} className="text-sm text-gray-400">
                   {s}
                 </li>
               ))}
             </ul>
             <div className="space-y-1.5 text-sm text-gray-400">
-              <p className="font-semibold text-gray-300">Contact Us</p>
+              <p className="font-semibold text-gray-300">{t.footer.contactHeading}</p>
               <p>pengli0216@gmail.com</p>
               <p>(347) 610-5286</p>
               <p>123 Financial Plaza, Suite 100</p>
@@ -92,10 +83,10 @@ export default function Footer() {
       <div className="border-t border-navy-light">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p className="text-xs text-gray-500">
-            &copy; {year} LGP Tax &amp; Wealth Management. All rights reserved.
+            &copy; {year} {t.footer.copyright}
           </p>
           <p className="text-xs text-gray-600">
-            Securities and investment advisory services are provided by registered professionals.
+            {t.footer.disclaimer}
           </p>
         </div>
       </div>

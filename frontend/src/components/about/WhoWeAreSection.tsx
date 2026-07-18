@@ -1,17 +1,13 @@
+'use client'
+
 import Image from 'next/image'
 import SectionWrapper from '@/components/ui/SectionWrapper'
 import GoldDivider from '@/components/ui/GoldDivider'
-
-const stats = [
-  { value: '8+', label: 'Years in Tax & Accounting' },
-  { value: '4', label: 'Professional Certifications' },
-  { value: '2', label: 'Languages Served' },
-  { value: 'NYC', label: 'Metropolitan Area' },
-]
-
-const badges = ['Personalized Service', 'Transparent Fees', 'Fiduciary Standard']
+import { useLanguage } from '@/lib/LanguageContext'
 
 export default function WhoWeAreSection() {
+  const { t } = useLanguage()
+
   return (
     <SectionWrapper className="bg-white" id="about">
       {/* Top: bio + photo */}
@@ -20,33 +16,19 @@ export default function WhoWeAreSection() {
         {/* Left — bio text */}
         <div>
           <p className="font-body text-gold text-xs tracking-[0.25em] uppercase font-semibold mb-3">
-            Our Story
+            {t.whoWeAre.eyebrow}
           </p>
-          <h2 className="section-heading gold-accent-left mb-4">Who We Are</h2>
+          <h2 className="section-heading gold-accent-left mb-4">{t.whoWeAre.heading}</h2>
           <GoldDivider align="left" className="mb-6" />
 
           <div className="space-y-4 text-gray-600 font-body leading-relaxed">
-            <p>
-              LGP Tax &amp; Wealth Management is led by Louisa G. Peng, CFP®, CMA, EA — an
-              accomplished Senior Tax Accountant with cross-border experience spanning New York and
-              Shanghai. Louisa specializes in complex tax compliance and advisory for individuals,
-              businesses, and high-net-worth clients.
-            </p>
-            <p>
-              Her expertise spans the full spectrum of U.S. federal tax returns — including Forms
-              1040/1040NR, 1120/1120S, 1065, and advanced gift and estate tax filings (Forms 709
-              and 706) — paired with a strong background in corporate accounting and payroll
-              operations.
-            </p>
-            <p>
-              Bilingual in English and Mandarin Chinese, Louisa brings a unique perspective to
-              serving a diverse clientele. She is also an active CPA candidate, committed to the
-              highest standards of professional excellence.
-            </p>
+            {t.whoWeAre.paragraphs.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
           </div>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            {badges.map((v) => (
+            {t.whoWeAre.badges.map((v) => (
               <span
                 key={v}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-light-gray rounded-full text-sm font-body font-medium text-navy"
@@ -99,7 +81,7 @@ export default function WhoWeAreSection() {
 
       {/* Bottom — stats row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-gray-100 pt-10">
-        {stats.map(({ value, label }) => (
+        {t.whoWeAre.stats.map(({ value, label }) => (
           <div key={label} className="text-center p-4 rounded-xl bg-light-gray">
             <p className="font-display text-3xl font-bold text-navy mb-1">{value}</p>
             <p className="font-body text-xs text-gray-500 leading-snug uppercase tracking-wider">
